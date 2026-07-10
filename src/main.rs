@@ -11,9 +11,6 @@ use std::{
     time::Duration,
 };
 
-
-/// Copies text to the system clipboard by spawning external tools.
-/// This avoids the "ownership loss" issue when the TUI process exits.
 fn copy_to_clipboard(text: &str) -> io::Result<()> {
     // Detect if user is on wayland or x11
     let is_wayland = env::var("WAYLAND_DISPLAY").is_ok();
